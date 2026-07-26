@@ -1,0 +1,183 @@
+unit Principal;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Buttons;
+
+type
+  TFormPrincipal = class(TForm)
+    GroupBox1: TGroupBox;
+    Label1: TLabel;
+    Label2: TLabel;
+    EditNome: TEdit;
+    EditQuantidade: TEdit;
+    MemoItens: TMemo;
+    Label3: TLabel;
+    BotaoCadastrar: TBitBtn;
+    BotaoExcluir: TBitBtn;
+    procedure BotaoCadastrarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure BotaoExcluirClick(Sender: TObject);
+  private
+    { Private declarations }
+    ProdutosCadastrados: Integer;
+    Produto: Array[1..5, 1..2] of String;
+  public
+    { Public declarations }
+  end;
+
+var
+  FormPrincipal: TFormPrincipal;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFormPrincipal.BotaoCadastrarClick(Sender: TObject);
+begin
+  ProdutosCadastrados := ProdutosCadastrados + 1;
+
+  if ProdutosCadastrados <= 5 then
+    begin
+      Produto[ProdutosCadastrados, 1] := EditNome.Text;
+      Produto[ProdutosCadastrados, 2] := EditQuantidade.Text;
+      MemoItens.Lines.Add(EditNome.Text + ' - ' + EditQuantidade.Text);
+    end
+  else
+    ShowMessage('Limite de cadastro atingido!');
+
+end;
+
+procedure TFormPrincipal.BotaoExcluirClick(Sender: TObject);
+var
+  ProdutoEncontrado: Boolean;
+begin
+  ProdutoEncontrado := True;
+
+  if Produto[1, 1] = EditNome.Text then
+    begin
+      Produto[1, 1] := '';
+      Produto[1, 2] := '';
+    end
+  else
+    if Produto[2, 1] = EditNome.Text then
+      begin
+        Produto[2, 1] := '';
+        Produto[2, 2] := '';
+      end
+    else
+      if Produto[3, 1] = EditNome.Text then
+        begin
+          Produto[3, 1] := '';
+          Produto[3, 2] := '';
+        end
+     else
+        if Produto[4, 1] = EditNome.Text then
+          begin
+            Produto[4, 1] := '';
+            Produto[4, 2] := '';
+          end
+        else
+          if Produto[5, 1] = EditNome.Text then
+            begin
+              Produto[5, 1] := '';
+              Produto[5, 2] := '';
+            end
+          else
+            begin
+              ProdutoEncontrado := False;
+              Showmessage('Não foi localizado nenhum produto com o nome ' + EditNome.Text);
+            end;
+
+  if ProdutoEncontrado then
+  begin
+    MemoItens.Clear;
+
+    if Produto[1, 1] <> ''  then
+      MemoItens.Lines.Add(Produto[1, 1] + ' - ' + Produto[1, 2]);
+
+    if Produto[2, 1] <> '' then
+      MemoItens.Lines.Add(Produto[2, 1] + ' - ' + Produto[2, 2]);
+
+    if Produto[3, 1] <> '' then
+      MemoItens.Lines.Add(Produto[3, 1] + ' - ' + Produto[3, 2]);
+
+    if Produto[4, 1] <> '' then
+      MemoItens.Lines.Add(Produto[4, 1] + ' - ' + Produto[4, 2]);
+
+    if Produto[5, 1] <> '' then
+      MemoItens.Lines.Add(Produto[5, 1] + ' - ' + Produto[5, 2]);
+  end;
+end;
+
+    {Fonte original
+procedure TFormPrincipal.BotaoExcluirClick(Sender: TObject);
+var
+  ProdutoEncontrado: Boolean;
+begin
+  ProdutoEncontrado := True;
+
+  if Produto[1, 1] = EditNome.Text then
+    begin
+      Produto[1, 1] := '';
+      Produto[1, 2] := '';
+    end
+  else
+    if Produto[2, 1] = EditNome.Text then
+      begin
+        Produto[2, 1] := '';
+        Produto[2, 2] := '';
+      end
+    else
+      if Produto[3, 1] = EditNome.Text then
+        begin
+          Produto[3, 1] := '';
+          Produto[3, 2] := '';
+        end
+     else
+        if Produto[4, 1] = EditNome.Text then
+          begin
+            Produto[4, 1] := '';
+            Produto[4, 2] := '';
+          end
+        else
+          if Produto[5, 1] = EditNome.Text then
+            begin
+              Produto[5, 1] := '';
+              Produto[5, 2] := '';
+            end
+          else
+            begin
+              ProdutoEncontrado := False;
+              Showmessage('Não foi localizado nenhum produto com o nome ' + EditNome.Text);
+            end;
+
+  if ProdutoEncontrado then
+  begin
+    MemoItens.Clear;
+
+    if Produto[1, 1] <> ''  then
+      MemoItens.Lines.Add(Produto[1, 1] + ' - ' + Produto[1, 2]);
+
+    if Produto[2, 1] <> '' then
+      MemoItens.Lines.Add(Produto[2, 1] + ' - ' + Produto[2, 2]);
+
+    if Produto[3, 1] <> '' then
+      MemoItens.Lines.Add(Produto[3, 1] + ' - ' + Produto[3, 2]);
+
+    if Produto[4, 1] <> '' then
+      MemoItens.Lines.Add(Produto[4, 1] + ' - ' + Produto[4, 2]);
+
+    if Produto[5, 1] <> '' then
+      MemoItens.Lines.Add(Produto[5, 1] + ' - ' + Produto[5, 2]);
+  end;
+end;   }
+
+procedure TFormPrincipal.FormShow(Sender: TObject);
+begin
+  ProdutosCadastrados := 0;
+end;
+
+end.
